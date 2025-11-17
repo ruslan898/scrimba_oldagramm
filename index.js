@@ -31,8 +31,7 @@ const posts = [
 
 const mainEl = document.querySelector('main');
 
-
-posts.forEach(post => {
+posts.forEach((post) => {
   mainEl.innerHTML += `
     <article class="post">
           <div class="post-author">
@@ -56,6 +55,7 @@ posts.forEach(post => {
               src="images/icon-heart.png"
               alt="Heart icon"
               class="action-icon"
+              id="like-btn"
             />
             <img
               src="images/icon-comment.png"
@@ -68,10 +68,22 @@ posts.forEach(post => {
               class="action-icon"
             />
           </div>
-          <p class="likes-count">${post.likes} likes</p>
+          <p class="likes-count"><span>${post.likes}</span> likes</p>
           <p class="comment">
             <span class="comment-author">${post.username}</span> ${post.comment}
           </p>
         </article>
   `;
-})
+});
+
+const postEls = document.querySelectorAll('.post');
+
+postEls.forEach((postEl) =>
+  postEl.addEventListener('dblclick', (e) => {
+    const likesCountEl = postEl.querySelector('.likes-count span');
+    if (e.target.classList.contains('post-img') || e.target.id === 'like-btn') {
+      let likesCount = +likesCountEl.textContent;
+      likesCountEl.textContent = ++likesCount;
+    }
+  })
+);
