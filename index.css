@@ -41,6 +41,7 @@ header {
 .post {
   background-color: #fff;
   padding-bottom: 16px;
+  margin-bottom: 25px;
 }
 .post-author {
   min-height: 55px;
